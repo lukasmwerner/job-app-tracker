@@ -81,6 +81,10 @@ var editCmd = &cobra.Command{
 				Title("Location").
 				Value(&app.Location),
 
+			huh.NewInput().
+				Title("Resume").
+				Value(&app.ResumeRevision),
+
 			huh.NewText().
 				Title("Description").
 				Value(&app.Description),

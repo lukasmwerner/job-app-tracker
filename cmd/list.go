@@ -45,7 +45,7 @@ var listCmd = &cobra.Command{
 
 		t := table.New().
 			Border(lipgloss.NormalBorder()).
-			Headers("App ID", "Company", "Job", "Location", "Description", "AppliedAt", "Heard Back", "Interviewed", "Rejected")
+			Headers("App ID", "Company", "Job", "Location", "Description", "Resume", "AppliedAt", "Heard Back", "Interviewed", "Rejected")
 		for _, app := range apps {
 			t.Row(
 				strconv.Itoa(app.ID),
@@ -53,6 +53,7 @@ var listCmd = &cobra.Command{
 				app.Job,
 				clip(app.Location, 120),
 				clip(app.Description, 120),
+				app.ResumeRevision,
 				app.AppliedAt.Format("01/02/2006"),
 				checkRenderTerm(app.HeardBack),
 				checkRenderTerm(app.Interviewed),

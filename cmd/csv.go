@@ -31,13 +31,14 @@ var csvCmd = &cobra.Command{
 		}
 
 		w := csv.NewWriter(os.Stdout)
-		w.Write([]string{"App ID", "Company", "Job", "Location", "Description", "AppliedAt", "Heard Back", "Interviewed", "Rejected"})
+		w.Write([]string{"App ID", "Company", "Job", "Location", "Resume", "Description", "AppliedAt", "Heard Back", "Interviewed", "Rejected"})
 		for _, app := range apps {
 			w.Write([]string{
 				strconv.Itoa(app.ID),
 				app.Company,
 				app.Job,
 				app.Location,
+				app.ResumeRevision,
 				app.Description,
 				app.AppliedAt.Format("01/02/2006"),
 				checkRenderCsv(app.HeardBack),

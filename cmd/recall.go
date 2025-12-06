@@ -42,6 +42,7 @@ var recallCmd = &cobra.Command{
 		fmt.Printf("%s: %s\n", labelStyle.Render("Job"), app.Job)
 		fmt.Printf("%s: %s\n", labelStyle.Render("Location"), app.Location)
 		fmt.Printf("%s: %s\n", labelStyle.Render("Applied At"), app.AppliedAt.Format("01/02/2006"))
+		fmt.Printf("%s: %s\n", labelStyle.Render("Resume"), app.ResumeRevision)
 		fmt.Printf("%s: %s\n", labelStyle.Render("Heard Back"), checkRenderTerm(app.HeardBack))
 		fmt.Printf("%s: %s\n", labelStyle.Render("Interviewed"), checkRenderTerm(app.Interviewed))
 		fmt.Printf("%s: %s\n", labelStyle.Render("Rejected"), checkRenderTerm(app.Rejected))
